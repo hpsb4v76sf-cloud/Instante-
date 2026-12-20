@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -7,73 +8,435 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="INSTANTE">
-  <link rel="apple-touch-icon" href="icon-192.png?v=2">
+<link rel="apple-touch-icon" href="icon-192.png?v=2">
 <link rel="manifest" href="manifest.webmanifest">
 <title>INSTANTE — Diário rápido</title>
+
 <style>
 :root{color-scheme:dark;--bg:#111316;--panel:#1b1e23;--panel2:#242830;--text:#f4f1eb;--muted:#a7a8ad;--accent:#d8c8aa;--line:#30343c}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom));max-width:680px;margin:auto}
-header{display:flex;justify-content:space-between;align-items:center;padding:20px 2px 24px} .brand{letter-spacing:3px;font-weight:800;font-size:13px}.sub{color:var(--muted);font-size:13px;margin-top:5px}
-h1{font-size:30px;line-height:1.1;margin:12px 0 8px;letter-spacing:-1px}.hero{background:linear-gradient(145deg,#242830,#191c21);border:1px solid var(--line);border-radius:24px;padding:22px;margin-bottom:22px}
-button,input,textarea,select{font:inherit}button{border:0;cursor:pointer}.primary{background:var(--accent);color:#171717;font-weight:750;border-radius:14px;padding:14px 18px;width:100%;margin-top:18px}.row{display:flex;gap:8px;align-items:center}.tabs{display:flex;gap:7px;overflow:auto;margin:18px 0}.tab{white-space:nowrap;background:var(--panel);color:var(--muted);padding:9px 13px;border-radius:999px;border:1px solid var(--line);font-size:13px}.tab.active{background:var(--accent);color:#171717;border-color:var(--accent);font-weight:700}
-.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 12px}.sectionhead h2{font-size:17px;margin:0}.count{color:var(--muted);font-size:12px}
-.note{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:10px}.note h3{font-size:16px;margin:0 0 6px}.note p{font-size:14px;line-height:1.45;color:#c3c4c8;margin:0 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.empty{text-align:center;padding:36px 15px;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:16px}
-dialog{width:min(100%,680px);height:100dvh;max-height:100dvh;margin:0 auto;border:0;background:var(--bg);color:var(--text);padding:calc(18px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom));}
-dialog::backdrop{background:#000b}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.ghost{background:var(--panel2);color:var(--text);border-radius:11px;padding:10px 13px}.save{background:var(--accent);color:#171717;font-weight:750;border-radius:11px;padding:10px 16px}.field{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px;color:var(--text);outline:none;margin-bottom:12px}.field:focus{border-color:var(--accent)}textarea.field{height:42vh;resize:vertical;line-height:1.5}.hint{color:var(--muted);font-size:12px;margin:-3px 0 14px}.label{font-size:12px;color:var(--muted);margin:10px 2px 7px;display:block}.danger{color:#e7a5a5;background:none;padding:8px}.footer{color:#74777e;text-align:center;font-size:11px;padding:25px 0 5px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom));max-width:680px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 2px 24px}
+.brand{letter-spacing:3px;font-weight:800;font-size:13px}
+.sub{color:var(--muted);font-size:13px;margin-top:5px}
+h1{font-size:30px;line-height:1.1;margin:12px 0 8px;letter-spacing:-1px}
+.hero{background:linear-gradient(145deg,#242830,#191c21);border:1px solid var(--line);border-radius:24px;padding:22px;margin-bottom:22px}
+button,input,textarea,select{font:inherit}
+button{border:0;cursor:pointer}
+.primary{background:var(--accent);color:#171717;font-weight:750;border-radius:14px;padding:14px 18px;width:100%;margin-top:18px}
+.row{display:flex;gap:8px;align-items:center}
+.tabs{display:flex;gap:7px;overflow:auto;margin:18px 0}
+.tab{white-space:nowrap;background:var(--panel);color:var(--muted);padding:9px 13px;border-radius:999px;border:1px solid var(--line);font-size:13px}
+.tab.active{background:var(--accent);color:#171717;border-color:var(--accent);font-weight:700}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 12px}
+.sectionhead h2{font-size:17px;margin:0}
+.count{color:var(--muted);font-size:12px}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:10px}
+.note h3{font-size:16px;margin:0 0 6px}
+.note p{font-size:14px;line-height:1.45;color:#c3c4c8;margin:0 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.empty{text-align:center;padding:36px 15px;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:16px}
+dialog{width:min(100%,680px);height:100dvh;max-height:100dvh;margin:0 auto;border:0;background:var(--bg);color:var(--text);padding:calc(18px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom))}
+dialog::backdrop{background:#000b}
+.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.ghost{background:var(--panel2);color:var(--text);border-radius:11px;padding:10px 13px}
+.save{background:var(--accent);color:#171717;font-weight:750;border-radius:11px;padding:10px 16px}
+.field{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px;color:var(--text);outline:none;margin-bottom:12px}
+.field:focus{border-color:var(--accent)}
+textarea.field{height:42vh;resize:vertical;line-height:1.5}
+.hint{color:var(--muted);font-size:12px;margin:-3px 0 14px}
+.label{font-size:12px;color:var(--muted);margin:10px 2px 7px;display:block}
+.danger{color:#e7a5a5;background:none;padding:8px}
+.footer{color:#74777e;text-align:center;font-size:11px;padding:25px 0 5px}
+.auth{min-height:75vh;display:flex;align-items:center;justify-content:center}
+.authbox{width:100%;background:linear-gradient(145deg,#242830,#191c21);border:1px solid var(--line);border-radius:24px;padding:25px;text-align:center}
+.authbox h1{font-size:27px}
+.google{background:#f4f1eb;color:#171717;border-radius:13px;padding:15px;width:100%;font-weight:750;margin-top:22px}
+.status{color:var(--muted);font-size:12px;margin-top:14px;line-height:1.5}
+.account{display:flex;align-items:center;gap:9px}
+.account span{font-size:11px;color:var(--muted);max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.logout{background:var(--panel2);color:var(--text);border-radius:10px;padding:9px;font-size:12px}
+.hidden{display:none!important}
 </style>
 </head>
+
 <body>
-<header><div><div class="brand">INSTANTE</div><div class="sub">Um lugar para guardar o que passa pela cabeça.</div></div><div aria-hidden="true">✳</div></header>
+
+<div id="authScreen" class="auth">
+  <div class="authbox">
+    <div class="brand">INSTANTE</div>
+    <h1>Suas ideias merecem ficar.</h1>
+    <div class="sub">Entre para guardar e sincronizar seus pensamentos com segurança.</div>
+    <button class="google" id="loginBtn">Entrar com Google</button>
+    <div class="status" id="authStatus">Seus registros estarão vinculados à sua conta.</div>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+
+<header>
+  <div>
+    <div class="brand">INSTANTE</div>
+    <div class="sub">Um lugar para guardar o que passa pela cabeça.</div>
+  </div>
+  <div class="account">
+    <span id="userEmail"></span>
+    <button class="logout" id="logoutBtn">Sair</button>
+  </div>
+</header>
+
 <section class="hero">
   <div class="sub">CAPTURE AGORA</div>
   <h1>O que está<br>na sua cabeça?</h1>
   <div class="sub">Pensamentos, ideias e lembranças — sem perder o fio.</div>
   <button class="primary" id="newBtn">＋ &nbsp; Nova nota</button>
 </section>
-<div class="sectionhead"><h2>Sua biblioteca</h2><span class="count" id="count">0 registros</span></div>
+
+<div class="sectionhead">
+  <h2>Sua biblioteca</h2>
+  <span class="count" id="count">0 registros</span>
+</div>
+
 <nav class="tabs" id="tabs"></nav>
 <main id="notes"></main>
-<div class="footer">Seus registros ficam salvos neste aparelho e neste navegador.</div>
+
+<div class="footer">Seus registros são sincronizados com sua conta.</div>
+</div>
 
 <dialog id="editor">
-  <div class="modalhead"><button class="ghost" id="cancel">Cancelar</button><strong>Nova nota</strong><button class="save" id="save">Salvar</button></div>
+  <div class="modalhead">
+    <button class="ghost" id="cancel">Cancelar</button>
+    <strong>Nova nota</strong>
+    <button class="save" id="save">Salvar</button>
+  </div>
+
   <label class="label" for="title">TÍTULO</label>
   <input class="field" id="title" maxlength="90" placeholder="Dê um nome ao registro">
+
   <div class="hint" id="suggestion">O título pode ser sugerido a partir do seu texto.</div>
+
   <label class="label" for="body">SEU PENSAMENTO</label>
   <textarea class="field" id="body" placeholder="Escreva livremente. Não precisa estar perfeito..."></textarea>
+
   <label class="label" for="folder">SALVAR NA PASTA</label>
-  <select class="field" id="folder"><option>Pensamentos</option><option>Ideias</option><option>Diário</option></select>
+  <select class="field" id="folder">
+    <option>Pensamentos</option>
+    <option>Ideias</option>
+    <option>Diário</option>
+  </select>
 </dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+const SUPABASE_URL='https://iechrwagqphicjucldag.supabase.co';
+const SUPABASE_KEY='sb_publishable_dtHcVScO_OVvSzg0lcePwQ_XtvOYSzU';
+
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
 const KEY='instante-notes-v1';
 const folders=['Todas','Pensamentos','Ideias','Diário'];
+
 let active='Todas';
-let notes=load();
+let notes=[];
+let currentUser=null;
+let loading=false;
+
 const $=id=>document.getElementById(id);
-function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}
-function persist(){localStorage.setItem(KEY,JSON.stringify(notes));render()}
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function titleSuggestion(text){let s=text.trim().split(/\n|(?<=[.!?])\s/)[0]||'';return s.split(/\s+/).slice(0,7).join(' ').slice(0,70)}
-function renderTabs(){$('tabs').innerHTML=folders.map(f=>`<button class="tab ${active===f?'active':''}" data-folder="${f}">${f}</button>`).join('');document.querySelectorAll('[data-folder]').forEach(b=>b.onclick=()=>{active=b.dataset.folder;render()})}
-function render(){
- renderTabs();
- const shown=active==='Todas'?notes:notes.filter(n=>n.folder===active);
- $('count').textContent=`${shown.length} ${shown.length===1?'registro':'registros'}`;
- if(!shown.length){$('notes').innerHTML=`<div class="empty">Ainda não há registros aqui.<br>Toque em <b>Nova nota</b> para começar.</div>`;return}
- $('notes').innerHTML=shown.sort((a,b)=>b.createdAt-a.createdAt).map(n=>`<article class="note"><h3>${escapeHTML(n.title)}</h3><p>${escapeHTML(n.body)}</p><div class="meta"><span>${escapeHTML(n.folder)}</span><span>${new Date(n.createdAt).toLocaleDateString('pt-BR')} · ${new Date(n.createdAt).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</span></div><div class="row" style="justify-content:flex-end;margin-top:8px"><button class="danger" data-delete="${n.id}">Excluir</button></div></article>`).join('');
- document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{if(confirm('Excluir esta nota?')){notes=notes.filter(n=>n.id!==b.dataset.delete);persist()}});
+
+function cacheKey(){
+  return 'instante-cache-'+currentUser.id;
 }
-function openEditor(){$('title').value='';$('body').value='';$('folder').value='Pensamentos';$('editor').showModal();$('body').focus()}
-$('newBtn').onclick=openEditor;$('cancel').onclick=()=>$('editor').close();
-$('body').addEventListener('input',()=>{const s=titleSuggestion($('body').value);$('suggestion').textContent=s?`Sugestão: ${s} (toque no campo de título para editar)`:'O título pode ser sugerido a partir do seu texto.';if(!$('title').value.trim()&&s)$('title').placeholder=s});
-$('save').onclick=()=>{
- const text=$('body').value.trim();if(!text){alert('Escreva alguma coisa antes de salvar.');return}
- const title=$('title').value.trim()||titleSuggestion(text)||'Novo pensamento';
- notes.unshift({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),title,body:text,folder:$('folder').value,createdAt:Date.now()});
- persist();$('editor').close();
-};
-if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
-render();
+
+function cacheNotes(){
+  if(currentUser){
+    localStorage.setItem(cacheKey(),JSON.stringify(notes));
+  }
+}
+
+function escapeHTML(s){
+  return String(s).replace(/[&<>"']/g,c=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
+}
+
+function titleSuggestion(text){
+  let s=text.trim().split(/\n|(?<=[.!?])\s/)[0]||'';
+  return s.split(/\s+/).slice(0,7).join(' ').slice(0,70);
+}
+
+function renderTabs(){
+  $('tabs').innerHTML=folders.map(f=>
+    `<button class="tab ${active===f?'active':''}" data-folder="${f}">${f}</button>`
+  ).join('');
+
+  document.querySelectorAll('[data-folder]').forEach(b=>{
+    b.onclick=()=>{
+      active=b.dataset.folder;
+      render();
+    };
+  });
+}
+
+function render(){
+  renderTabs();
+
+  const shown=active==='Todas'
+    ?notes
+    :notes.filter(n=>n.folder===active);
+
+  $('count').textContent=
+    `${shown.length} ${shown.length===1?'registro':'registros'}`;
+
+  if(!shown.length){
+    $('notes').innerHTML=
+      `<div class="empty">Ainda não há registros aqui.<br>Toque em <b>Nova nota</b> para começar.</div>`;
+    return;
+  }
+
+  $('notes').innerHTML=shown
+    .sort((a,b)=>Number(b.created_at)-Number(a.created_at))
+    .map(n=>`
+      <article class="note">
+        <h3>${escapeHTML(n.title)}</h3>
+        <p>${escapeHTML(n.body)}</p>
+        <div class="meta">
+          <span>${escapeHTML(n.folder)}</span>
+          <span>${new Date(Number(n.created_at)).toLocaleDateString('pt-BR')} · ${new Date(Number(n.created_at)).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</span>
+        </div>
+        <div class="row" style="justify-content:flex-end;margin-top:8px">
+          <button class="danger" data-delete="${escapeHTML(n.id)}">Excluir</button>
+        </div>
+      </article>
+    `).join('');
+
+  document.querySelectorAll('[data-delete]').forEach(b=>{
+    b.onclick=()=>deleteNote(b.dataset.delete);
+  });
+}
+
+async function loadNotes(){
+  if(!currentUser || loading)return;
+  loading=true;
+
+  try{
+    $('notes').innerHTML='<div class="empty">Sincronizando suas notas...</div>';
+
+    // Importa notas antigas salvas no aparelho.
+    const legacy=JSON.parse(localStorage.getItem(KEY)||'[]');
+
+    if(legacy.length){
+      const rows=legacy.map(n=>({
+        id:String(n.id),
+        user_id:currentUser.id,
+        title:n.title,
+        body:n.body,
+        folder:n.folder,
+        created_at:Number(n.createdAt)
+      }));
+
+      const {error}=await db.from('notes').insert(rows);
+
+      if(!error){
+        localStorage.removeItem(KEY);
+      }else if(error.code!=='23505'){
+        throw error;
+      }else{
+        // Se houver duplicatas, tenta inserir individualmente.
+        for(const row of rows){
+          const result=await db.from('notes').insert(row);
+          if(result.error && result.error.code!=='23505'){
+            throw result.error;
+          }
+        }
+        localStorage.removeItem(KEY);
+      }
+    }
+
+    const {data,error}=await db
+      .from('notes')
+      .select('*')
+      .eq('user_id',currentUser.id)
+      .order('created_at',{ascending:false});
+
+    if(error)throw error;
+
+    notes=data||[];
+    cacheNotes();
+    render();
+
+  }catch(error){
+    console.error(error);
+    $('notes').innerHTML=
+      '<div class="empty">Não foi possível sincronizar. Verifique sua conexão e tente novamente.</div>';
+  }finally{
+    loading=false;
+  }
+}
+
+async function login(){
+  $('loginBtn').disabled=true;
+  $('authStatus').textContent='Conectando ao Google...';
+
+  const {error}=await db.auth.signInWithOAuth({
+    provider:'google',
+    options:{
+      redirectTo:location.origin+location.pathname
+    }
+  });
+
+  if(error){
+    $('authStatus').textContent='Erro ao entrar: '+error.message;
+    $('loginBtn').disabled=false;
+  }
+}
+
+async function logout(){
+  const {error}=await db.auth.signOut();
+
+  if(error){
+    alert('Não foi possível sair: '+error.message);
+  }
+}
+
+async function deleteNote(id){
+  if(!confirm('Excluir esta nota?'))return;
+
+  const {error}=await db
+    .from('notes')
+    .delete()
+    .eq('id',id)
+    .eq('user_id',currentUser.id);
+
+  if(error){
+    alert('Erro ao excluir a nota.');
+    return;
+  }
+
+  notes=notes.filter(n=>n.id!==id);
+  cacheNotes();
+  render();
+}
+
+function openEditor(){
+  $('title').value='';
+  $('body').value='';
+  $('folder').value='Pensamentos';
+  $('editor').showModal();
+  $('body').focus();
+}
+
+async function saveNote(){
+  const text=$('body').value.trim();
+
+  if(!text){
+    alert('Escreva alguma coisa antes de salvar.');
+    return;
+  }
+
+  const title=$('title').value.trim()||titleSuggestion(text)||'Novo pensamento';
+
+  $('save').disabled=true;
+  $('save').textContent='Salvando...';
+
+  const note={
+    id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),
+    user_id:currentUser.id,
+    title,
+    body:text,
+    folder:$('folder').value,
+    created_at:Date.now()
+  };
+
+  const {error}=await db.from('notes').insert(note);
+
+  $('save').disabled=false;
+  $('save').textContent='Salvar';
+
+  if(error){
+    alert('Não foi possível salvar: '+error.message);
+    return;
+  }
+
+  notes.unshift(note);
+  cacheNotes();
+  render();
+  $('editor').close();
+}
+
+$('loginBtn').onclick=login;
+$('logoutBtn').onclick=logout;
+$('newBtn').onclick=openEditor;
+$('cancel').onclick=()=>$('editor').close();
+$('save').onclick=saveNote;
+
+$('body').addEventListener('input',()=>{
+  const s=titleSuggestion($('body').value);
+  $('suggestion').textContent=s
+    ?`Sugestão: ${s} (toque no campo de título para editar)`
+    :'O título pode ser sugerido a partir do seu texto.';
+
+  if(!$('title').value.trim()&&s){
+    $('title').placeholder=s;
+  }
+});
+
+db.auth.onAuthStateChange((event,session)=>{
+  setTimeout(async()=>{
+    const user=session?.user||null;
+
+    if(user?.id===currentUser?.id)return;
+
+    currentUser=user;
+
+    if(user){
+      $('authScreen').classList.add('hidden');
+      $('app').classList.remove('hidden');
+      $('userEmail').textContent=user.email||'Conta Google';
+      active='Todas';
+      await loadNotes();
+    }else{
+      $('app').classList.add('hidden');
+      $('authScreen').classList.remove('hidden');
+      $('loginBtn').disabled=false;
+      $('authStatus').textContent='Seus registros estarão vinculados à sua conta.';
+      notes=[];
+      $('notes').innerHTML='';
+      $('userEmail').textContent='';
+    }
+  },0);
+});
+
+async function init(){
+  const {data,error}=await db.auth.getSession();
+
+  if(error){
+    $('authStatus').textContent='Erro ao verificar sessão: '+error.message;
+    return;
+  }
+
+  currentUser=data.session?.user||null;
+
+  if(currentUser){
+    $('authScreen').classList.add('hidden');
+    $('app').classList.remove('hidden');
+    $('userEmail').textContent=currentUser.email||'Conta Google';
+    await loadNotes();
+  }
+}
+
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}
+
+init();
 </script>
+
+</body>
+</html>
+
 </body></html>
